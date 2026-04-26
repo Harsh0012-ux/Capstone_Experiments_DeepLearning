@@ -1,108 +1,125 @@
 # Capstone_Experiments_DeepLearning
-Deep Learning Experiments (TensorFlow/Keras)
+Deep Learning Experiments using TensorFlow & Keras
 
-This repository contains three core deep learning experiments implemented using TensorFlow/Keras. The experiments demonstrate practical implementation of:
+This repository contains three practical deep learning experiments implemented using Feedforward Neural Networks (FNN), Convolutional Neural Networks (CNN), and Long Short-Term Memory Networks (LSTM).
 
-Feedforward Neural Networks (FNN)
-Convolutional Neural Networks (CNN)
-Long Short-Term Memory Networks (LSTM)
+The goal is to demonstrate how different neural network architectures solve different types of machine learning problems:
 
-These notebooks focus on model building, preprocessing, training, evaluation, and visualization of performance metrics.
-
-Project Structure
-.
-├── Experiment_1.ipynb   # FNN on Breast Cancer Dataset
-├── Experiment_2.ipynb   # CNN on Fashion-MNIST Dataset
-├── Experiment_3.ipynb   # LSTM for Time-Series Prediction
+Tabular classification
+Image classification
+Time-series prediction
+Repository Structure
+Capstone_Experiments_DeepLearning/
+│
+├── Experiment_1.ipynb   # FNN – Breast Cancer Classification
+├── Experiment_2.ipynb   # CNN – Fashion MNIST Classification
+├── Experiment_3.ipynb   # LSTM – Time Series Prediction
 └── README.md
-Experiment 1: Feedforward Neural Network (FNN)
+# Experiment 1: Feedforward Neural Network (FNN)
 Objective
 
-Classify tumors as malignant or benign using a fully connected neural network.
+Classify tumors as malignant or benign using a dense neural network.
 
 Dataset
-Breast Cancer Dataset (Scikit-learn)
-Binary classification problem
-Steps Performed
-Dataset loading
-Feature normalization using StandardScaler
-Train-test split
-Model creation using Dense layers
-Dropout for regularization
-Training and validation
-Accuracy and loss visualization
+
+Breast Cancer Dataset (from Scikit-learn)
+
+Feature	Value
+Samples	569
+Features	30
+Type	Binary Classification
+Workflow
+Load dataset
+Normalize features
+Split into train/test sets
+Build dense neural network
+Apply dropout regularization
+Train model
+Evaluate performance
 Model Architecture
-Dense (Hidden Layer)
+Input Layer
+Dense Layer (ReLU)
 Dropout
-Dense (Output Layer – Sigmoid)
+Dense Output Layer (Sigmoid)
 Output
-Training accuracy graph
-Validation accuracy graph
-Loss vs Epoch visualization
-Experiment 2: Convolutional Neural Network (CNN)
+Accuracy vs Epoch graph
+Loss vs Epoch graph
+Classification performance evaluation
+
+# Experiment 2: Convolutional Neural Network (CNN)
 Objective
 
-Classify grayscale fashion images into clothing categories using CNN.
+Classify grayscale fashion images into 10 clothing categories using CNN.
 
 Dataset
 
 Fashion-MNIST Dataset
 
-Contains:
+Training Images	Testing Images	Classes
+60,000	10,000	10
 
-60,000 training images
-10,000 testing images
-10 clothing classes
-Steps Performed
-Dataset normalization
-Image reshaping
-CNN model construction
-MaxPooling for feature extraction
-Dropout for overfitting control
-Model training and evaluation
-Performance visualization
+Examples include:
+
+T-shirts
+Shirts
+Sneakers
+Bags
+Dresses
+Workflow
+Normalize image pixels
+Reshape dataset
+Build CNN architecture
+Apply MaxPooling
+Add Dropout
+Train model
+Evaluate accuracy
 Model Architecture
+Conv2D
+MaxPooling2D
 Conv2D
 MaxPooling2D
 Flatten
 Dense
 Dropout
-Output Dense layer (Softmax)
+Softmax Output Layer
 Output
-Accuracy vs Epoch graph
+Training accuracy graph
+Validation accuracy graph
 Loss vs Epoch graph
-Classification performance
-Experiment 3: LSTM for Time-Series Prediction
+
+# Experiment 3: LSTM for Time-Series Prediction
 Objective
 
-Predict sequential values from a generated sine wave dataset using LSTM.
+Predict sequential values from sine wave data using LSTM networks.
 
 Dataset
 
-Synthetic sine wave time-series data
+Synthetic sine wave time-series dataset
 
-Used to demonstrate sequence learning capability of LSTM networks.
+Used to demonstrate sequence learning capability.
 
-Steps Performed
+Workflow
 Generate sine wave dataset
-Prepare sequential input windows
-Train-test split
-LSTM model construction
-EarlyStopping callback
-Prediction visualization
+Create input sequences
+Train/test split
+Build LSTM network
+Apply EarlyStopping
+Predict sequence values
+Compare predictions with actual values
 Model Architecture
-LSTM layer
-Dropout
-Dense output layer
+LSTM Layer
+Dropout Layer
+Dense Output Layer
 Output
-Predicted vs actual signal comparison
-Model learning visualization
+Predicted vs actual signal plot
+Training loss visualization
 Technologies Used
-Python
-TensorFlow / Keras
-NumPy
-Matplotlib
-Scikit-learn
+Tool	Purpose
+Python	Programming language
+TensorFlow / Keras	Deep learning framework
+NumPy	Numerical operations
+Matplotlib	Visualization
+Scikit-learn	Dataset + preprocessing
 Installation
 
 Install dependencies before running notebooks:
@@ -110,24 +127,32 @@ Install dependencies before running notebooks:
 pip install tensorflow numpy matplotlib scikit-learn
 How to Run
 
-Open Jupyter Notebook and execute:
+Launch Jupyter Notebook:
 
 jupyter notebook
 
-Then run:
+Run experiments in order:
 
 Experiment_1.ipynb
 Experiment_2.ipynb
 Experiment_3.ipynb
 
-Run cells sequentially.
+Execute cells sequentially.
 
-Learning Outcomes 🎯
+Learning Outcomes
 
-After completing these experiments, you understand:
+After completing these experiments, you will understand:
 
-How FNN handles structured tabular data
+How FNN handles structured datasets
 How CNN extracts spatial image features
-How LSTM models sequential time-series patterns
+How LSTM models sequential data
 Model training workflow in TensorFlow/Keras
-Accuracy and loss interpretation
+Performance evaluation using accuracy and loss curves
+Future Improvements
+
+Possible extensions:
+
+Add model evaluation metrics (Precision, Recall, F1-score)
+Add a confusion matrix visualization
+Train a CNN with data augmentation
+Apply LSTM on real-world datasets
